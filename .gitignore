@@ -1,0 +1,11 @@
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+*.tmp

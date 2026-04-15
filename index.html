@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小邮差云岛记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Cute Platformer Prototype</p>
+        <h1>小邮差云岛记</h1>
+      </div>
+      <p class="header-note">像冒险岛一样可爱，但更轻、更短、更容易上线</p>
+    </header>
+
+    <main class="screen-stack">
+      <section id="title-screen" class="screen active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">第一版原型</p>
+            <h2>把第一封信送到云端邮箱吧</h2>
+            <p>
+              从营地出发，跳过浮空小岛，躲开软团怪，把信件送到东边尽头的邮箱。
+              这一版先把角色选择、基础移动、攻击和送信流程跑通。
+            </p>
+            <div class="button-row">
+              <button id="start-button" class="primary-button">开始送信</button>
+              <button id="jump-select-button" class="secondary-button">先看角色</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="cloud cloud-a"></div>
+            <div class="cloud cloud-b"></div>
+            <div class="floating-island">
+              <div class="mailbox-illustration"></div>
+            </div>
+            <div class="mini-avatar avatar-no"></div>
+            <div class="mini-avatar avatar-miu"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="select-screen" class="screen">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">角色选择</p>
+              <h2>今天由谁来送信？</h2>
+            </div>
+            <button id="back-to-title-button" class="text-button">返回标题</button>
+          </div>
+
+          <div class="character-grid">
+            <button class="character-card" data-character="no">
+              <div class="card-portrait portrait-no" aria-hidden="true"></div>
+              <div class="card-copy">
+                <h3>小no</h3>
+                <p>长发、不戴眼镜、穿裙子的小女孩</p>
+                <p class="role-tag">温柔 · 元气 · 软萌</p>
+                <p class="card-line">喜欢把信和心意一起送到别人手里。</p>
+              </div>
+            </button>
+
+            <button class="character-card" data-character="miu">
+              <div class="card-portrait portrait-miu" aria-hidden="true"></div>
+              <div class="card-copy">
+                <h3>小miu</h3>
+                <p>短卷发、戴眼镜的小男孩</p>
+                <p class="role-tag">聪明 · 活泼 · 机灵</p>
+                <p class="card-line">总能记住每一条路线和每一个收件人的名字。</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="selection-bar">
+            <div id="selection-summary" class="selection-summary">
+              请选择一个主角开始今天的送信任务。
+            </div>
+            <button id="confirm-character-button" class="primary-button" disabled>以这个形象开始</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <div class="game-layout">
+          <aside class="hud-card">
+            <p class="eyebrow">送信手册</p>
+            <h2 id="hud-character-name">小邮差</h2>
+            <p id="hud-character-flavor" class="hud-flavor"></p>
+
+            <div class="hud-block">
+              <span class="hud-label">当前目标</span>
+              <p id="hud-objective">前往营地管理员露露旁边，按 E 领取信件。</p>
+            </div>
+
+            <div class="hud-block">
+              <span class="hud-label">生命</span>
+              <p id="hud-hearts" class="hearts">♥ ♥ ♥</p>
+            </div>
+
+            <div class="hud-block">
+              <span class="hud-label">操作</span>
+              <p>A / D 或 ← / → 移动</p>
+              <p>W / 空格 / ↑ 跳跃</p>
+              <p>J 攻击，E 互动</p>
+            </div>
+
+            <div class="hud-block">
+              <span class="hud-label">提示</span>
+              <p id="hud-tip">靠近露露后按 E 交谈。</p>
+            </div>
+
+            <div class="button-column">
+              <button id="restart-run-button" class="secondary-button">重新开始本局</button>
+              <button id="back-to-select-button" class="text-button">返回角色选择</button>
+            </div>
+          </aside>
+
+          <section class="canvas-panel">
+            <div class="canvas-shell">
+              <canvas id="game-canvas" width="960" height="540" aria-label="横版送信游戏画面"></canvas>
+              <div id="dialogue-banner" class="dialogue-banner"></div>
+              <div id="intro-overlay" class="overlay-card active">
+                <p class="eyebrow">任务说明</p>
+                <h2 id="intro-title">准备出发</h2>
+                <p id="intro-text">
+                  先和露露对话领取信件，再把它送到最右侧的云端邮箱。
+                </p>
+                <button id="launch-run-button" class="primary-button">开始这一趟旅程</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="complete-screen" class="screen">
+        <div class="panel-card complete-card">
+          <p class="eyebrow">投递完成</p>
+          <h2 id="complete-title">今天的第一封信顺利送达</h2>
+          <p id="complete-copy">
+            做得真好，云端邮箱已经亮起了回执星光。
+          </p>
+          <div class="button-row">
+            <button id="play-again-button" class="primary-button">再送一次</button>
+            <button id="change-character-button" class="secondary-button">换个主角</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
